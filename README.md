@@ -11,6 +11,12 @@
 
 ---
 
+## 🏆 Case de sucesso · TV Atalaia
+
+O Nexora Agenda nasceu dentro da **TV Atalaia** (Aracaju/SE), onde organizou na prática as **gravações em estúdio e externas** e as **escalas das equipes técnicas por função**, no lugar da planilha e das mensagens soltas. Cada setor passou a ver quem vai para onde, em qual gravação e com qual equipe.
+
+---
+
 ## 🎯 O problema
 
 Numa emissora de TV, cada gravação envolve estúdio ou equipe externa, cinegrafista, técnico, editor, programa e às vezes um cliente externo. Quando isso é combinado por planilha, mensagem e quadro na parede, sobra conflito de horário, equipe escalada duas vezes e ninguém sabe quem vai para onde.
