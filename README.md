@@ -11,6 +11,16 @@
 
 ---
 
+## 📸 Telas
+
+<img src="docs/telas/escalas.jpg" alt="Agenda de gravações da semana com a escala da equipe (ilustração com dados fictícios)" width="100%">
+
+<sub>Agenda de gravações da semana com a escala da equipe (ilustração com dados fictícios)</sub>
+
+<sub>Imagem ilustrativa do fluxo, com dados fictícios.</sub>
+
+---
+
 ## 🏆 Case de sucesso · TV Atalaia
 
 O Nexora Agenda nasceu dentro da **TV Atalaia** (Aracaju/SE), onde organizou na prática as **gravações em estúdio e externas** e as **escalas das equipes técnicas por função**, no lugar da planilha e das mensagens soltas. Cada setor passou a ver quem vai para onde, em qual gravação e com qual equipe.
