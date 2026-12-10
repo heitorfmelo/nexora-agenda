@@ -2,68 +2,90 @@
 
 # 🎬 Nexora Agenda · Gravações e Escalas de Equipe
 
-![Status](https://img.shields.io/badge/Usado_em_emissora_de_TV-a78bfa?style=for-the-badge&labelColor=0a0720)
+![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
 ![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white&style=for-the-badge&labelColor=0a0720)
-![MySQL](https://img.shields.io/badge/MySQL-SQLAlchemy-4479A1?logo=mysql&logoColor=white&style=for-the-badge&labelColor=0a0720)
-![Docker](https://img.shields.io/badge/Docker-Gunicorn-2496ED?logo=docker&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![Testes](https://img.shields.io/badge/212_testes-a78bfa?style=for-the-badge&labelColor=0a0720)
 
-> **Repositório vitrine.** O código-fonte é mantido em ambiente privado. Aqui estão o problema resolvido, as funcionalidades e as decisões de engenharia.
+> **Repositório vitrine.** O código-fonte é mantido em ambiente privado. Aqui estão o produto, as telas, a origem como case de sucesso e as decisões de engenharia.
 
 ---
 
 ## 📸 Telas
 
-<img src="docs/telas/escalas.jpg" alt="Agenda de gravações da semana com a escala da equipe (ilustração com dados fictícios)" width="100%">
+<table>
+<tr><td width="50%" valign="top"><img src="docs/telas/agenda_lista.jpg" alt="Agenda da semana" width="100%"><br><sub>Agenda da semana com horário, tipo, local e a equipe de cada gravação</sub></td>
+<td width="50%" valign="top"><img src="docs/telas/agenda_gravacao.jpg" alt="Nova gravação recusando escala dupla" width="100%"><br><sub>Nova gravação: o sistema recusa quem já está em outra gravação no mesmo horário</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/agenda_quadro.jpg" alt="Quadro do dia na TV" width="100%"><br><sub>Quadro do dia na TV do corredor, com relógio e a luz de "no ar"</sub></td>
+<td width="50%" valign="top"><img src="docs/telas/agenda_relatorios.jpg" alt="Relatórios" width="100%"><br><sub>Relatórios de gravações e horas por pessoa, com exportação em Excel</sub></td></tr>
+<tr><td width="50%" valign="top" align="center"><img src="docs/telas/agenda_lista_m.jpg" alt="Agenda no celular" width="60%"><br><sub>Agenda no celular</sub></td>
+<td width="50%" valign="top" align="center"><img src="docs/telas/agenda_quadro_m.jpg" alt="Quadro no celular" width="60%"><br><sub>Quadro do dia no celular</sub></td></tr>
+</table>
 
-<sub>Agenda de gravações da semana com a escala da equipe (ilustração com dados fictícios)</sub>
-
-<sub>Imagem ilustrativa do fluxo, com dados fictícios.</sub>
+<sub>Emissora fictícia de demonstração (TV Horizonte), com dados inventados.</sub>
 
 ---
 
 ## 🏆 Case de sucesso · TV Atalaia
 
-O Nexora Agenda nasceu dentro da **TV Atalaia** (Aracaju/SE), onde organizou na prática as **gravações em estúdio e externas** e as **escalas das equipes técnicas por função**, no lugar da planilha e das mensagens soltas. Cada setor passou a ver quem vai para onde, em qual gravação e com qual equipe.
+O Nexora Agenda nasceu como o sistema interno de **agendamento de funções da TV Atalaia** (Aracaju/SE), onde organizou na prática as gravações ao vivo, de estúdio e externas e as escalas das equipes técnicas, no lugar da planilha e das mensagens soltas.
 
----
-
-## 🎯 O problema
-
-Numa emissora de TV, cada gravação envolve estúdio ou equipe externa, cinegrafista, técnico, editor, programa e às vezes um cliente externo. Quando isso é combinado por planilha, mensagem e quadro na parede, sobra conflito de horário, equipe escalada duas vezes e ninguém sabe quem vai para onde.
-
-O **Nexora Agenda** foi criado dentro de uma emissora de TV de Aracaju para organizar **as gravações e as escalas das equipes** num só lugar.
+A versão produto (2.0) mantém todas as funções, **sem nenhum dado da emissora**, e foi reconstruída com segurança, LGPD, testes e visual novo.
 
 > Não confundir com o **[Nexora Studio](https://github.com/heitorfmelo/nexora-studio)**, que é o produto para barbearias e estúdios de tatuagem.
 
 ---
 
-## ⚙️ Funcionalidades
+## ⚙️ O que o sistema faz
 
-### 1. Agenda de gravações
-* Gravações **em estúdio e externas**, com data, horário, local, programa e cliente.
-* Visão do cronograma para todos os setores envolvidos.
+### 🗓️ Agenda
+* Gravações por período, agrupadas por dia, com horário grande, tipo, local, observação e a equipe de cada uma. Filtro por tipo e data e busca por programa, local, pessoa ou função.
+* **Ao vivo:** escolhe o programa e entra na agenda e no quadro sem escala, porque a equipe é fixa.
+* **Estúdio:** escolhe a produção e monta a equipe pessoa por pessoa, com a função de cada uma, filtrando pelo setor.
+* **Externa:** escolhe o cliente ou a pauta e monta a equipe; duas pessoas da mesma função na mesma equipe são recusadas.
+* **Ninguém é escalado em dois lugares ao mesmo tempo:** se alguém já está em outra gravação no mesmo horário, o sistema recusa e diz onde a pessoa está.
+* Repetir uma gravação na semana seguinte com um clique, e registro de quem criou e quem alterou por último.
 
-### 2. Equipe técnica inteligente
-* A tela **se adapta ao tipo de gravação**: só aparecem as funções e as pessoas que fazem sentido para aquele tipo.
-* Evita escalar a mesma pessoa em dois lugares ao mesmo tempo.
+### 📺 Quadro do dia (TV do corredor)
+* Estúdio e ao vivo de um lado, externas do outro, com relógio grande e a luz vermelha de **no ar** no que está acontecendo agora.
+* Depois das 16h (ajustável), mostra também as gravações de amanhã.
+* Atualiza a cada 15 segundos e avisa "A programação foi atualizada" quando algo é criado, alterado **ou excluído**, com som se for ligado.
+* Abre sem login por um **endereço secreto**, que pode ser trocado se vazar.
 
-### 3. Escalas por setor
-* Cadastro de **funcionários, departamentos, programas e clientes externos**.
-* Escalas das equipes organizadas por departamento e programa.
+### 📊 Relatórios e cadastros
+* Gravações e horas por mês, por programa ou pauta, e **horas trabalhadas por pessoa**, com exportação em **Excel e CSV**.
+* Programas ao vivo, produções de estúdio, clientes e pautas, funções, funcionários e setores. Cada setor diz se trabalha no estúdio e/ou sai para externas.
+* O que já foi usado em gravações é desativado em vez de apagado, para o histórico continuar certo.
+
+### 👥 Perfis e marca do cliente
+| Perfil | Pode |
+|---|---|
+| **Consulta** | Ver a agenda, o quadro e os relatórios |
+| **Programação** | Também agendar, montar equipes e manter os cadastros |
+| **Administrador** | Também usuários, setores, dados da empresa e o endereço do quadro da TV |
+
+Nome, CNPJ, logo e cor da emissora aparecem no menu, na entrada e no quadro da TV.
 
 ---
 
-## 🧠 Arquitetura
+## 🔐 Segurança e LGPD
 
-* **Camadas separadas:** rotas, serviços e repositórios, para que a regra de negócio não fique presa à tela nem ao banco.
-* **Migrações versionadas** do banco com Flask-Migrate (Alembic).
-* **Conteinerizado com Docker** e servido com Gunicorn: o mesmo ambiente no desenvolvimento e na produção.
+* Senhas criptografadas, proteção CSRF, perfis de acesso e relatórios e exportações só com login.
+* Nomes e textos nunca viram código na tela (proteção contra injeção no cronograma).
+* Nenhuma senha no código; licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+* Páginas de Privacidade, Termos de uso e Acessibilidade, com a emissora cliente como dona dos dados.
 
 ---
 
 ## 🛠️ Stack
 
-`Python` • `Flask` • `SQLAlchemy` • `Flask-Migrate` • `MySQL` • `Docker` • `Gunicorn` • `JavaScript`
+`Python` • `Flask` • `Flask-SQLAlchemy` • `Flask-Migrate (Alembic)` • `Flask-Login` • `Flask-WTF` • `MySQL` (ou SQLite para testar) • `openpyxl` • `cryptography (Ed25519)` • `Flask-Compress` • `Gunicorn` (Linux) • `Waitress` (Windows) • `Pytest`
+
+---
+
+## ✅ Qualidade
+
+**212 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, e a regra de escala dupla é testada nos três tipos de gravação.
 
 ---
 
