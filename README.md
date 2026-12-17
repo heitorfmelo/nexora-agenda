@@ -85,7 +85,13 @@ Nome, CNPJ, logo e cor da emissora aparecem no menu, na entrada e no quadro da T
 
 ## ✅ Qualidade
 
-**212 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, e a regra de escala dupla é testada nos três tipos de gravação.
+**220 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, e a regra de escala dupla é testada nos três tipos de gravação.
+
+### 🆕 Novidades (dezembro de 2026)
+
+- Excluir agora é excluir de verdade (usuários, pessoas, programas, funções e setores). Quem tem histórico some das escolhas e aparece como "(excluído)" nas gravações antigas.
+- Teste de carga com 60 mil gravações e 130 mil escalas: relatórios de 2,6 s para 0,3 s e a semana da agenda em cerca de 0,1 s.
+- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
