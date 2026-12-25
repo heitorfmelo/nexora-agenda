@@ -3,9 +3,10 @@
 # 🎬 Nexora Agenda · Gravações e Escalas de Equipe
 
 ![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
-![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white&style=for-the-badge&labelColor=0a0720)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=for-the-badge&labelColor=0a0720)
-![Testes](https://img.shields.io/badge/212_testes-a78bfa?style=for-the-badge&labelColor=0a0720)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
 > **Repositório vitrine.** O código-fonte é mantido em ambiente privado. Aqui estão o produto, as telas, a origem como case de sucesso e as decisões de engenharia.
 
@@ -20,6 +21,7 @@
 <td width="50%" valign="top"><img src="docs/telas/agenda_relatorios.jpg" alt="Relatórios" width="100%"><br><sub>Relatórios de gravações e horas por pessoa, com exportação em Excel</sub></td></tr>
 <tr><td width="50%" valign="top" align="center"><img src="docs/telas/agenda_lista_m.jpg" alt="Agenda no celular" width="60%"><br><sub>Agenda no celular</sub></td>
 <td width="50%" valign="top" align="center"><img src="docs/telas/agenda_quadro_m.jpg" alt="Quadro no celular" width="60%"><br><sub>Quadro do dia no celular</sub></td></tr>
+<tr><td colspan="2" valign="top"><img src="docs/telas/agenda_diagnostico.jpg" alt="Diagnóstico: erros com código, testes do servidor e a última cópia de segurança" width="100%"><br><sub>Diagnóstico: erros com código, testes do servidor e a última cópia de segurança</sub></td></tr>
 </table>
 
 <sub>Emissora fictícia de demonstração (TV Horizonte), com dados inventados.</sub>
@@ -30,7 +32,7 @@
 
 O Nexora Agenda nasceu como o sistema interno de **agendamento de funções da TV Atalaia** (Aracaju/SE), onde organizou na prática as gravações ao vivo, de estúdio e externas e as escalas das equipes técnicas, no lugar da planilha e das mensagens soltas.
 
-A versão produto (2.0) mantém todas as funções, **sem nenhum dado da emissora**, e foi reconstruída com segurança, LGPD, testes e visual novo.
+A versão produto (3.0) mantém todas as funções, **sem nenhum dado da emissora**, e foi reconstruída com segurança, LGPD, testes e visual novo.
 
 > Não confundir com o **[Nexora Studio](https://github.com/heitorfmelo/nexora-studio)**, que é o produto para barbearias e estúdios de tatuagem.
 
@@ -79,19 +81,24 @@ Nome, CNPJ, logo e cor da emissora aparecem no menu, na entrada e no quadro da T
 
 ## 🛠️ Stack
 
-`Python` • `Flask` • `Flask-SQLAlchemy` • `Flask-Migrate (Alembic)` • `Flask-Login` • `Flask-WTF` • `MySQL` (ou SQLite para testar) • `openpyxl` • `cryptography (Ed25519)` • `Flask-Compress` • `Gunicorn` (Linux) • `Waitress` (Windows) • `Pytest`
+`TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `Excel e CSV no servidor` • `Ed25519` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
 ## ✅ Qualidade
 
-**220 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, e a regra de escala dupla é testada nos três tipos de gravação.
+**684 testes automatizados** (644 no servidor e 40 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+
+Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### 🆕 Novidades (dezembro de 2026)
 
+- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Teste de estresse com 60 mil gravações e 120 mil escalas, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
+- Banco desligado no meio do uso: o sistema avisa e volta sozinho em menos de um segundo.
+- Cópia de segurança diária com restauração testada, e tudo sobe com `docker compose up`.
 - Excluir agora é excluir de verdade (usuários, pessoas, programas, funções e setores). Quem tem histórico some das escolhas e aparece como "(excluído)" nas gravações antigas.
-- Teste de carga com 60 mil gravações e 130 mil escalas: relatórios de 2,6 s para 0,3 s e a semana da agenda em cerca de 0,1 s.
-- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
