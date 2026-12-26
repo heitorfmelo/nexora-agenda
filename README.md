@@ -28,6 +28,8 @@
 
 ---
 
+<a id="-case-de-sucesso--tv-atalaia"></a>
+
 ## Case de sucesso · TV Atalaia
 
 O Nexora Agenda nasceu como o sistema interno de agendamento de funções da TV Atalaia (Aracaju/SE), onde organizou na prática as gravações ao vivo, de estúdio e externas e as escalas das equipes técnicas, no lugar da planilha e das mensagens soltas.
