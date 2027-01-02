@@ -90,6 +90,23 @@ Nome, CNPJ, logo e cor da emissora aparecem no menu, na entrada e no quadro da T
 
 ---
 
+## O comercial
+
+<table>
+<tr>
+<td width="34%" valign="top"><a href="https://www.instagram.com/_nexorateam/"><img src="docs/telas/comercial.jpg" alt="Capa do comercial do Nexora Agenda" width="100%"></a></td>
+<td valign="middle">
+
+Às 14h a Marina está no estúdio e, na mesma hora, na externa. O comercial se passa num estúdio de TV e mostra a escala sendo resolvida no sistema, com a equipe avisada.
+
+Fiz o vídeo do roteiro ao som: cenário, luz e câmera em 3D no Blender, e a tela é a do sistema funcionando, com dados fictícios.
+
+[Assistir no Instagram @_nexorateam](https://www.instagram.com/_nexorateam/)
+
+</td>
+</tr>
+</table>
+
 ## Qualidade
 
 1.003 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (consulta, programação e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
